@@ -1,0 +1,18 @@
+2025-09-01 05:11:08.526 +03:00 [INF] User profile is available. Using 'C:\Users\Magdy\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-09-01 05:11:09.157 +03:00 [INF] Now listening on: http://localhost:5000
+2025-09-01 05:11:09.162 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-01 05:11:09.163 +03:00 [INF] Hosting environment: Development
+2025-09-01 05:11:09.166 +03:00 [INF] Content root path: D:\deepbone\deepbone_backend_v2\project
+2025-09-01 05:11:22.737 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.html - null null
+2025-09-01 05:11:25.086 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.html - 200 null text/html;charset=utf-8 2360.3185ms
+2025-09-01 05:11:31.483 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-09-01 05:11:31.937 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 454.565ms
+2025-09-01 12:40:34.835 +03:00 [INF] User profile is available. Using 'C:\Users\Magdy\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-09-01 12:40:35.761 +03:00 [INF] Now listening on: http://localhost:5000
+2025-09-01 12:40:35.766 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-01 12:40:35.768 +03:00 [INF] Hosting environment: Development
+2025-09-01 12:40:35.770 +03:00 [INF] Content root path: D:\deepbone\deepbone_backend_v2
+2025-09-01 12:40:47.041 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.html - null null
+2025-09-01 12:40:48.390 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.html - 200 null text/html;charset=utf-8 1369.5386ms
+2025-09-01 12:40:50.202 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-09-01 12:40:50.737 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 534.941ms
