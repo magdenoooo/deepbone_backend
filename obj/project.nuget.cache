@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "x3S72vPmGyY=",
+  "dgSpecHash": "FRsv5wk3cJM=",
   "success": true,
-  "projectFilePath": "D:\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj",
+  "projectFilePath": "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Magdy\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\Magdy\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",

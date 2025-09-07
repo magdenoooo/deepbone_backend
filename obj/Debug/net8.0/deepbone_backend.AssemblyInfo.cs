@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("deepbone_backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ba29a7ef3d9317a30636ec565b3234c4820b60d6")]
 [assembly: System.Reflection.AssemblyProductAttribute("deepbone_backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("deepbone_backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

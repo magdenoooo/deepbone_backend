@@ -1,0 +1,22 @@
+2025-09-06 15:24:19.928 +03:00 [INF] User profile is available. Using 'C:\Users\Magdy\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-09-06 15:24:41.774 +03:00 [INF] Now listening on: https://localhost:7001
+2025-09-06 15:24:41.777 +03:00 [INF] Now listening on: http://localhost:5000
+2025-09-06 15:24:42.224 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-06 15:24:42.226 +03:00 [INF] Hosting environment: Development
+2025-09-06 15:24:42.228 +03:00 [INF] Content root path: D:\Projects\deepbone\New folder\deepbone_backend
+2025-09-06 15:26:19.301 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7001/swagger/index.html - null null
+2025-09-06 15:26:37.353 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7001/swagger/index.html - 200 null text/html;charset=utf-8 19262.7103ms
+2025-09-06 15:26:41.211 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7001/_framework/aspnetcore-browser-refresh.js - null null
+2025-09-06 15:26:41.271 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7001/_framework/aspnetcore-browser-refresh.js - 200 13768 application/javascript; charset=utf-8 60.0862ms
+2025-09-06 15:26:41.723 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7001/_vs/browserLink - null null
+2025-09-06 15:26:45.059 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7001/_vs/browserLink - 200 null text/javascript; charset=UTF-8 3335.8796ms
+2025-09-06 15:26:47.486 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7001/swagger/v1/swagger.json - null null
+2025-09-06 15:26:47.896 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7001/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 410.6419ms
+2025-09-06 15:28:59.434 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7001/swagger/index.html - null null
+2025-09-06 15:29:00.005 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7001/swagger/index.html - 200 null text/html;charset=utf-8 571.5363ms
+2025-09-06 15:29:01.388 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7001/_framework/aspnetcore-browser-refresh.js - null null
+2025-09-06 15:29:01.397 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7001/_framework/aspnetcore-browser-refresh.js - 200 13768 application/javascript; charset=utf-8 9.2041ms
+2025-09-06 15:29:01.959 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7001/_vs/browserLink - null null
+2025-09-06 15:29:01.994 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7001/_vs/browserLink - 200 null text/javascript; charset=UTF-8 35.4404ms
+2025-09-06 15:29:15.889 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7001/swagger/v1/swagger.json - null null
+2025-09-06 15:29:16.008 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7001/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 119.6606ms

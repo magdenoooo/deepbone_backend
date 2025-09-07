@@ -10169,11 +10169,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj",
+      "projectUniqueName": "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj",
       "projectName": "deepbone_backend",
-      "projectPath": "D:\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj",
+      "projectPath": "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj",
       "packagesPath": "C:\\Users\\Magdy\\.nuget\\packages\\",
-      "outputPath": "D:\\deepbone\\New folder\\deepbone_backend\\obj\\",
+      "outputPath": "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
