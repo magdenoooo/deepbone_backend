@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj": {}
+    "D:\\Projects\\deepbone\\New folder\\New folder\\deepbone_backend\\deepbone_backend.csproj": {}
   },
   "projects": {
-    "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj": {
+    "D:\\Projects\\deepbone\\New folder\\New folder\\deepbone_backend\\deepbone_backend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj",
+        "projectUniqueName": "D:\\Projects\\deepbone\\New folder\\New folder\\deepbone_backend\\deepbone_backend.csproj",
         "projectName": "deepbone_backend",
-        "projectPath": "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\deepbone_backend.csproj",
+        "projectPath": "D:\\Projects\\deepbone\\New folder\\New folder\\deepbone_backend\\deepbone_backend.csproj",
         "packagesPath": "C:\\Users\\Magdy\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\deepbone\\New folder\\deepbone_backend\\obj\\",
+        "outputPath": "D:\\Projects\\deepbone\\New folder\\New folder\\deepbone_backend\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -68,15 +68,21 @@
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
-              "version": "[8.0.0, )"
+              "version": "[9.0.8, )"
             },
             "Microsoft.EntityFrameworkCore.InMemory": {
               "target": "Package",
               "version": "[8.0.0, )"
             },
-            "Microsoft.EntityFrameworkCore.Tools": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
-              "version": "[8.0.0, )"
+              "version": "[9.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.8, )"
             },
             "Moq": {
               "target": "Package",

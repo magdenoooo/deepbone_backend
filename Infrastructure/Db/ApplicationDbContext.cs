@@ -42,7 +42,7 @@ public class ApplicationDbContext : DbContext
             entity.HasOne(e => e.User)
                   .WithMany()
                   .HasForeignKey(e => e.UserId)
-                  .OnDelete(DeleteBehavior.Cascade);
+                  .OnDelete(DeleteBehavior.Restrict); // تم تعديلها
         });
 
         // Configure Case entity
@@ -50,14 +50,17 @@ public class ApplicationDbContext : DbContext
         {
             entity.HasKey(e => e.Id);
             entity.HasIndex(e => e.CaseNumber).IsUnique();
+
             entity.HasOne(e => e.User)
                   .WithMany(u => u.Cases)
                   .HasForeignKey(e => e.UserId)
-                  .OnDelete(DeleteBehavior.Cascade);
+                  .OnDelete(DeleteBehavior.Restrict); // تم تعديلها لمنع مشاكل multiple cascade paths
+
             entity.HasOne(e => e.ReviewedByDoctor)
                   .WithMany(d => d.ReviewedCases)
                   .HasForeignKey(e => e.ReviewedByDoctorId)
                   .OnDelete(DeleteBehavior.SetNull);
+
             entity.HasOne(e => e.PatientInfo)
                   .WithMany(p => p.Cases)
                   .HasForeignKey(e => e.PatientInfoId)
@@ -68,14 +71,17 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<AnalysisResult>(entity =>
         {
             entity.HasKey(e => e.Id);
+
             entity.HasOne(e => e.Case)
                   .WithMany(c => c.AnalysisResults)
                   .HasForeignKey(e => e.CaseId)
                   .OnDelete(DeleteBehavior.Cascade);
+
             entity.HasOne(e => e.ReviewedByDoctor)
                   .WithMany()
                   .HasForeignKey(e => e.ReviewedByDoctorId)
                   .OnDelete(DeleteBehavior.SetNull);
+
             entity.Property(e => e.ConfidenceScore).HasPrecision(3, 2);
             entity.Property(e => e.ReportUrl).HasMaxLength(500);
         });
@@ -84,10 +90,11 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Notification>(entity =>
         {
             entity.HasKey(e => e.Id);
+
             entity.HasOne(e => e.User)
                   .WithMany(u => u.Notifications)
                   .HasForeignKey(e => e.UserId)
-                  .OnDelete(DeleteBehavior.Cascade);
+                  .OnDelete(DeleteBehavior.Restrict); 
         });
 
         // Configure SupportTicket entity
@@ -95,10 +102,12 @@ public class ApplicationDbContext : DbContext
         {
             entity.HasKey(e => e.Id);
             entity.HasIndex(e => e.TicketNumber).IsUnique();
+
             entity.HasOne(e => e.User)
                   .WithMany(u => u.SupportTickets)
                   .HasForeignKey(e => e.UserId)
-                  .OnDelete(DeleteBehavior.Cascade);
+                  .OnDelete(DeleteBehavior.Restrict); 
+
             entity.HasOne(e => e.AssignedTo)
                   .WithMany()
                   .HasForeignKey(e => e.AssignedToId)

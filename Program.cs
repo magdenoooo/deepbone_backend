@@ -28,9 +28,9 @@ public class Program
         // Add services to the container
         builder.Services.AddControllers();
 
-        // Configure Entity Framework with PostgreSQL
+        // Configure Entity Framework with SQL Server
         builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
         // Configure JWT Authentication
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -44,7 +44,8 @@ public class Program
                     ValidateIssuerSigningKey = true,
                     ValidIssuer = builder.Configuration["Jwt:Issuer"],
                     ValidAudience = builder.Configuration["Jwt:Audience"],
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
                 };
             });
 
@@ -113,16 +114,13 @@ public class Program
         var app = builder.Build();
 
         // Configure the HTTP request pipeline
-        // Enable Swagger in all environments for testing
         app.UseSwagger();
         app.UseSwaggerUI(c =>
         {
             c.SwaggerEndpoint("/swagger/v1/swagger.json", "DeepBone Analysis API v1");
-            c.RoutePrefix = "swagger"; // Set Swagger UI at /swagger
+            c.RoutePrefix = "swagger"; // Swagger UI at /swagger
         });
 
-        // Comment out HTTPS redirection for now to avoid SSL issues
-        // app.UseHttpsRedirection();
         app.UseCors("AllowAll");
         app.UseAuthentication();
         app.UseAuthorization();

@@ -4,5 +4,17 @@
         <name>deepbone_backend</name>
     </assembly>
     <members>
+        <member name="T:deepbone_backend.Migrations.FixedCascadePaths">
+            <inheritdoc />
+        </member>
+        <member name="M:deepbone_backend.Migrations.FixedCascadePaths.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:deepbone_backend.Migrations.FixedCascadePaths.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:deepbone_backend.Migrations.FixedCascadePaths.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
     </members>
 </doc>
