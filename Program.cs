@@ -10,6 +10,11 @@ using deepbone_backend.Infrastructure.Storage;
 using deepbone_backend.Infrastructure.External;
 using deepbone_backend.Infrastructure.Hubs;
 using deepbone_backend.Infrastructure.AI;
+using deepbone_backend.Infrastructure.Configuration;
+using deepbone_backend.Infrastructure.BackgroundServices;
+using deepbone_backend.Infrastructure.HealthChecks;
+using Polly;
+using Polly.Extensions.Http;
 
 public class Program
 {
@@ -31,6 +36,10 @@ public class Program
         // Configure Entity Framework with SQL Server
         builder.Services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+        // Configure AI settings
+        builder.Services.Configure<AIConfiguration>(
+            builder.Configuration.GetSection(AIConfiguration.SectionName));
 
         // Configure JWT Authentication
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -71,6 +80,22 @@ public class Program
         builder.Services.AddScoped<IAIAnalysisService, AIAnalysisService>();
         builder.Services.AddScoped<IPdfReportService, PdfReportService>();
         builder.Services.AddScoped<IPasswordResetService, PasswordResetService>();
+        builder.Services.AddScoped<IExternalAIAnalysisService, ExternalAIAnalysisService>();
+
+        // Configure HttpClient for AI service
+        builder.Services.AddHttpClient<IExternalAIAnalysisService, ExternalAIAnalysisService>(client =>
+        {
+            var aiConfig = builder.Configuration.GetSection("AI").Get<AIConfiguration>();
+            client.Timeout = TimeSpan.FromSeconds(aiConfig?.TimeoutSeconds ?? 30);
+            client.DefaultRequestHeaders.Add("User-Agent", "DeepBone-API/1.0");
+        })
+        .AddPolicyHandler(GetRetryPolicy())
+        .AddPolicyHandler(GetCircuitBreakerPolicy());
+
+        // Add background services
+        builder.Services.AddSingleton<AnalysisProcessingService>();
+        builder.Services.AddHostedService<AnalysisProcessingService>(provider => 
+            provider.GetRequiredService<AnalysisProcessingService>());
 
         // Add SignalR
         builder.Services.AddSignalR();
@@ -109,7 +134,15 @@ public class Program
                     new string[] { }
                 }
             });
+            
+            // Add examples for Analysis endpoints
+            c.SchemaFilter<AnalysisSchemaFilter>();
         });
+
+        // Add Health Checks
+        builder.Services.AddHealthChecks()
+            .AddCheck<AIServiceHealthCheck>("ai_service")
+            .AddDbContextCheck<ApplicationDbContext>("database");
 
         var app = builder.Build();
 
@@ -126,6 +159,7 @@ public class Program
         app.UseAuthorization();
         app.MapControllers();
         app.MapHub<NotificationHub>("/notificationHub");
+        app.MapHealthChecks("/health");
 
         // Initialize database
         using (var scope = app.Services.CreateScope())
@@ -135,5 +169,23 @@ public class Program
         }
 
         app.Run();
+    }
+
+    private static IAsyncPolicy<HttpResponseMessage> GetRetryPolicy()
+    {
+        return HttpPolicyExtensions
+            .HandleTransientHttpError()
+            .WaitAndRetryAsync(
+                retryCount: 3,
+                sleepDurationProvider: retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)));
+    }
+
+    private static IAsyncPolicy<HttpResponseMessage> GetCircuitBreakerPolicy()
+    {
+        return HttpPolicyExtensions
+            .HandleTransientHttpError()
+            .CircuitBreakerAsync(
+                handledEventsAllowedBeforeBreaking: 5,
+                durationOfBreak: TimeSpan.FromMinutes(1));
     }
 }

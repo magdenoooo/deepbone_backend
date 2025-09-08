@@ -1,0 +1,185 @@
+{
+  "info": {
+    "name": "DeepBone AI Analysis API",
+    "description": "Collection for testing DeepBone AI X-Ray analysis endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://localhost:7001",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('jwt_token', response.token);",
+                  "    console.log('JWT token saved:', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Analysis",
+      "item": [
+        {
+          "name": "Upload and Analyze (Sync)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "/path/to/xray-image.jpg",
+                  "description": "X-Ray image file (JPEG, PNG, or DICOM)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/analysis/upload",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analysis", "upload"]
+            },
+            "description": "Upload X-Ray image for immediate analysis"
+          }
+        },
+        {
+          "name": "Upload for Async Analysis",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "/path/to/xray-image.jpg",
+                  "description": "X-Ray image file (JPEG, PNG, or DICOM)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/analysis/upload-async",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analysis", "upload-async"]
+            },
+            "description": "Upload X-Ray image for background processing"
+          }
+        },
+        {
+          "name": "Get Analysis Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/analysis/status/{{case_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analysis", "status", "{{case_id}}"]
+            },
+            "description": "Check the status of an analysis job"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "System Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Check overall system health including AI service"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cases",
+      "item": [
+        {
+          "name": "Get My Cases",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cases/my-cases",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cases", "my-cases"]
+            }
+          }
+        },
+        {
+          "name": "Get Case Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cases/{{case_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cases", "{{case_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
